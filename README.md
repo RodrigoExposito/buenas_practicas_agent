@@ -128,6 +128,7 @@ No toca código de producto.
 │   │   ├── WRITING.md           guía de escritura
 │   │   ├── HARNESS.md           log de lecciones del entorno
 │   │   ├── project-skill.md     plantilla de skill convenciones-<dominio>
+│   │   ├── verify-skill.md      plantilla de skill verify-<app> (cómo manejar y comprobar la app)
 │   │   ├── settings.json        permisos allow/ask/deny + hooks SessionStart y PostToolUse + MCPs habilitados
 │   │   ├── settings.telemetry.json   OTel opcional (va a settings.local.json)
 │   │   ├── mcp.json             lista blanca: solo Playwright por defecto
@@ -166,6 +167,8 @@ Sale de medir el uso real del kit: de nueve comandos se usaban tres, y la mayor 
 | 7 | **Programador: reusar antes de escribir.** Busca callers, usa lo que ya existe en el repo, la librería estándar o una dependencia instalada, y recién después escribe el mínimo. Nunca recorta validación, errores, seguridad ni accesibilidad | `agents/programador.md` |
 | 8 | **Tests condicionales.** Test primero siempre en flujos críticos; en bugs y lógica nueva, cuando hay un camino barato; en cambios triviales, ninguno. Mejor ningún test que uno que prueba mocks | `agents/programador.md` |
 | 9 | **Review que mira estructura.** `/revisar` lee los callers y helpers fuera del diff y suma un foco `estructura` que puede bloquear: duplicados de algo que ya existe, casos especiales pegados en flujos ajenos, lógica en la capa equivocada, archivos que pasan el límite. Los hallazgos salen numerados y en lenguaje simple. Solo se valida lo que bloquea | `agents/revisor.md`, `commands/revisar.md` |
+| 10 | **El motivo de cada cambio queda en git.** `/commit` escribe en el cuerpo del commit por qué se hizo (pedido, síntoma o decisión). `/tarea por qué <algo>` lo lee desde ahí | `commands/commit.md`, `templates/WRITING.md` |
+| 11 | **Skill de verificación por proyecto** (`verify-<app>`): cómo arrancar, manejar y comprobar la app real, sea web, CLI o pipeline. El verificador la usa antes que el navegador | `templates/verify-skill.md`, `agents/verificador.md`, Etapa 6 |
 
 Los umbrales de `/tarea` (~5 archivos para ser fase, ~50 líneas para pedir review) son un punto de partida, no una medición. Ajustalos con el uso.
 

@@ -16,7 +16,8 @@ El objetivo: que el repo se lea como escrito por un equipo cuidadoso, no como sa
 ## Commits (Conventional Commits)
 - `tipo(scope): descripción` en imperativo y minúscula: `feat(invoices): add due date filter`.
 - Tipos: feat, fix, refactor, test, docs, chore, perf, build, ci.
-- Cuerpo opcional: el por qué, no la lista de archivos.
+- Cuerpo obligatorio en `feat`, `fix`, `refactor` y `perf`: el por qué (pedido, síntoma o decisión), no la lista de archivos.
+  Es lo que después responde "¿por qué está así?". En `chore`, `docs`, `test` y `style` es opcional.
 - Mal: `Added new feature for invoices`, `Updated files`, `fix stuff`.
 - Sin `Co-Authored-By` de herramientas ni "Generated with". El hook `commit-msg` lo borra igual.
 

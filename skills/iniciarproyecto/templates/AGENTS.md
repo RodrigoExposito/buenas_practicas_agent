@@ -38,7 +38,7 @@ Listados en `docs/ARCHITECTURE.md` (CF-xx). Todo cambio que los toque necesita s
 Nunca borres ni debilites un test crítico para que pase.
 
 ## Reglas de trabajo
-- Una fase del `ROADMAP.md` por sesión. No adelantes trabajo de otras fases.
+- Una fase del `ROADMAP.md` o una tarea por sesión. No adelantes trabajo de otras fases.
 - Antes de decir "listo": correr tests y mostrar la salida. Sin evidencia, no está listo.
 - Si no pudiste verificar algo (sin red, sin permisos, comando que falla), decilo como **BLOQUEO** con la causa. No inventes que funcionó ni busques un atajo silencioso.
 - No agregues dependencias sin justificarlas en el resumen de la fase.

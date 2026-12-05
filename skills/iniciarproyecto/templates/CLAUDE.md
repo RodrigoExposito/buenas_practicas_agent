@@ -5,7 +5,7 @@
 ## Roles de modelo
 - `arquitecto` (Opus): plan, datos, ADRs. No toca código de producto.
 - `programador` (Sonnet): implementa UNA fase o tarea con el cambio más chico que la resuelve. Reusa antes de escribir.
-- `verificador` (Sonnet): QA ciego. No edita. Tests + navegador + flujos críticos.
+- `verificador` (Sonnet): QA ciego. No edita. Maneja la app real con la skill `verify-*` del proyecto, o en el navegador si es web.
 - `revisor` (Opus): revisa el cambio y el código conectado con un foco (correctitud, estructura, convenciones). No edita.
 
 ## Comandos del kit

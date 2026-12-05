@@ -12,12 +12,18 @@ allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git add:*), Bash(git c
 4. Mostrá el plan antes de ejecutar:
    ```
    1. feat(invoices): add due date filter   → app/invoices/page.tsx, tests/invoices.test.ts
+      motivo: el cliente pidió ver solo las vencidas; se filtra en la query y no en el front para no traer todo
    2. chore(deps): add date-fns              → package.json, package-lock.json
    ```
 5. Por cada grupo: `git add <archivos concretos>` y `git commit -m "<mensaje>"`.
    - Nunca `git add .`, `-A`, `--all` ni `commit -a`.
    - Nunca stagees `.env*`, claves, tokens ni `.claude/settings.local.json`.
    - Mensajes según `docs/WRITING.md`: imperativo, minúscula, sin punto final, sin atribución.
+   - **El motivo va en el cuerpo.** Todo commit `feat`, `fix`, `refactor` o `perf` lleva un cuerpo de una a tres líneas
+     que dice por qué se hizo: el pedido, el síntoma o la decisión, y la alternativa descartada si hubo una.
+     Sacalo del informe de `/fase` o `/tarea` de esta sesión. Si no sabés el motivo, preguntalo: no lo inventes.
+     `chore`, `docs`, `test` y `style` pueden ir sin cuerpo.
+     Con varias líneas usá un `-m` por párrafo: `git commit -m "<título>" -m "<motivo>"`.
 6. Si un hook falla: leé el error, corregí la causa y reintentá. Nunca `--no-verify`.
 
 ## Registro de la sesión

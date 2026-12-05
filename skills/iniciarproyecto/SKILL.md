@@ -119,11 +119,18 @@ Copiá y completá (preguntá antes de sobrescribir cualquier archivo existente)
 | `githooks/*` | `.githooks/` + `git config core.hooksPath .githooks` |
 | `smoke.txt` | `smoke.txt` con las rutas de la Etapa 4 |
 | `project-skill.md` | `.claude/skills/convenciones-<dominio>/SKILL.md` |
+| `verify-skill.md` | `.claude/skills/verify-<app>/SKILL.md` |
 | `github/claude-review.yml` | `.github/workflows/claude-review.yml` (**opcional**, ver abajo) |
 
 Scripts: copiá todo `scripts/` a `scripts/` del proyecto y `chmod +x scripts/*.sh scripts/*.py .githooks/*`.
 
 **Skills de proyecto**: generá 1–2 skills de convenciones (ej. `convenciones-api`, `convenciones-ui`) con el patrón exacto que el código debe seguir (estructura de un endpoint, manejo de errores, naming). CLAUDE.md queda corto porque viaja en cada request; el detalle va en skills que se cargan solo cuando aplican.
+
+**Skill de verificación**: generá `.claude/skills/verify-<app>/SKILL.md` con `templates/verify-skill.md`. Es la forma en que
+el verificador arranca y maneja esta app como un usuario, sea web, CLI, pipeline o librería. Completala mirando el repo
+(comando de arranque, superficie real, 3 a 5 recorridos), sin placeholders. En un proyecto nuevo todavía no hay nada que
+correr: dejá "Arrancar" y "Chequeo previo" con los comandos de la Etapa 3 y un recorrido por cada flujo crítico, marcados
+`pendiente hasta la fase <X>`. En retrofit, corré la skill una vez de punta a punta antes de darla por buena y mostrá la evidencia.
 
 **Hook de edición**: `templates/settings.json` registra `scripts/post-edit.sh` como `PostToolUse` sobre Edit/Write. Formatea y chequea el archivo recién editado con las herramientas que el proyecto tenga instaladas, y le devuelve al agente los errores que queden. Si el stack no es JS/TS ni Python, adaptá el script al formateador y linter elegidos en la Etapa 3, o avisá que el hook no va a hacer nada.
 
@@ -165,4 +172,5 @@ Mismas etapas, pero:
 - Si el repo es grande, explorá con 2–3 subagentes en paralelo, cada uno con un ángulo (flujo principal de punta a punta, acceso a datos, tests y build). Cada uno devuelve los 5–10 archivos clave; después leelos vos antes de documentar.
 - Etapa 4 documenta la arquitectura **real**, no la ideal. Las deudas van a `ROADMAP.md` como fases de refactor.
 - Flujos críticos: identificá los existentes y marcá cuáles no tienen test. Ese hueco es la primera fase del roadmap.
+- Skill de verificación: generala contra la app real y corré un recorrido completo antes de seguir. Si la app no arranca tal como está el repo, eso se reporta como BLOQUEO; no escribas la skill contra una base rota.
 - Nunca modificás `src/` en esta skill.

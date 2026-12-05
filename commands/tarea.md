@@ -33,7 +33,8 @@ o migraciones, agrega una dependencia o borra archivos.
 
 ### investigación
 Solo lectura. Para "cómo funciona": recorré el flujo de punta a punta y citá `archivo:línea`.
-Para "por qué está así": la respuesta sale del registro (`git log`, `git blame`, `docs/adr/`, `SYNC.md`), no de suponer.
+Para "por qué está así": la respuesta sale del registro, no de suponer. Buscá en este orden: el cuerpo del commit que
+introdujo la línea (`git blame` y `git log -1 --format=%B <hash>`), `docs/adr/` y el log de `SYNC.md`.
 Si el registro no lo dice, respondé "no hay registro del motivo" y lo que sí se puede inferir, marcado como inferencia.
 Si la búsqueda es amplia, delegala a un subagente de exploración. Saltá al paso 5 y terminá ahí: una investigación
 no escribe ningún archivo, tampoco `SYNC.md` ni `docs/HARNESS.md`. Lo que haya para anotar queda en el informe.
@@ -70,8 +71,9 @@ Delegá la edición al subagente **programador** con un encargo autocontenido:
 ## 4. Probar y revisar
 - Corré tests y lint/types (comandos de `AGENTS.md`) y pegá la salida real. Nada es OK sin evidencia.
 - Si tocó un flujo crítico: `python3 scripts/critical-flows.py run`, y **prueba humana** con un checklist corto. Esperá confirmación.
-- Si el proyecto tiene interfaz (web o app) y cambió un recorrido de usuario: subagente **verificador** sobre ese recorrido.
-  En librerías, CLIs y pipelines no aplica: verificá la salida con un comando y pegala.
+- Si cambió algo que el usuario usa (una pantalla, un comando, un archivo de salida) y el proyecto tiene una skill
+  `verify-*` o es web: subagente **verificador** sobre ese recorrido. Si no hay ninguna de las dos: verificá la
+  salida con un comando y pegala.
 - `/revisar` si el diff pasa de ~50 líneas, toca un flujo crítico o cambia código con dos o más callers.
   Si no, salteala y decilo en el informe.
 - Si no converge en 2 vueltas: frená. Mostrá qué se probó y qué se descartó, y proponé partir el problema o

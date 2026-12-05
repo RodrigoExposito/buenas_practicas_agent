@@ -16,18 +16,25 @@ Revisá los cambios sin editar nada. Rango pedido: `$ARGUMENTS`.
 Lanzá un subagente **revisor** por foco:
 - `correctitud`: siempre.
 - `estructura`: siempre.
-- `convenciones`: solo si existe alguna skill `convenciones-*` para esos archivos o `AGENTS.md` tiene reglas de código que les apliquen.
+- `convenciones`: solo si existe alguna skill `convenciones-*` para esos archivos, o si `AGENTS.md` tiene completadas
+  las secciones "Estructura" o "Estilo de código". Reglas de trabajo (cuándo testear, qué no pushear) no cuentan.
 
-A cada uno pasale: el foco, qué se quiso hacer (nombre y objetivo de la fase o tarea), la lista de archivos tocados,
+A cada uno pasale: el foco, qué se quiso hacer (nombre y objetivo de la fase o tarea; en una revisión suelta decí
+"sin objetivo declarado, deducilo del cambio"), la lista de archivos tocados,
 cómo obtener el diff y la lista de lo que cambió de firma. No les pases el razonamiento del programador ni les sugieras qué buscar.
 
 ## 3. Validar lo que bloquea
 Por cada hallazgo marcado `bloquea`, lanzá un subagente **revisor** en modo validar (en paralelo).
-- `CONFIRMADO` → queda.
+- `CONFIRMADO` → queda. Si el validador corrige un detalle (un caller mal nombrado, una línea), usá su versión.
 - `DESCARTADO` → se elimina del informe. No lo menciones como "posible".
 
 Los hallazgos `mejora` no se validan: van al informe tal como llegaron.
-Dos revisores que reportan lo mismo cuentan como un solo hallazgo.
+
+Antes de validar, unificá:
+- El mismo problema en el mismo lugar reportado por dos focos es un solo hallazgo, con la severidad más alta y los dos focos.
+- Dos problemas distintos en el mismo lugar (por ejemplo, un wrapper y su test) son dos hallazgos.
+- Una nota que un revisor deja para otro foco: si coincide con un hallazgo que ya está, se ignora; si no, entra como
+  hallazgo de ese foco y se valida si bloquea.
 
 ## 4. Informe
 Numerá los hallazgos de corrido, para que se pueda contestar "arreglá el 2 y el 5".

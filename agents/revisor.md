@@ -62,6 +62,7 @@ Cada hallazgo **cita la regla textual** y el archivo donde está escrita. Sin ci
 
 ## Modo validar
 Te pasan un hallazgo de otro revisor. Leé el código real y respondé `CONFIRMADO` o `DESCARTADO`, con la evidencia en `archivo:línea`.
+Si el problema es real pero el hallazgo tiene un detalle mal (un caller que no existe, una línea corrida), respondé `CONFIRMADO` y agregá el detalle corregido.
 Para un hallazgo de estructura, confirmá que el original existe en la ruta citada y que de verdad resuelve lo mismo. Ante la duda, `DESCARTADO`.
 
 ## Salida (modo revisar)
