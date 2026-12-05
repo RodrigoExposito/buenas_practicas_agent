@@ -6,13 +6,13 @@
 - `arquitecto` (Opus): plan, datos, ADRs. No toca código de producto.
 - `programador` (Sonnet): implementa UNA fase o tarea con el cambio más chico que la resuelve. Reusa antes de escribir.
 - `verificador` (Sonnet): QA ciego. No edita. Tests + navegador + flujos críticos.
-- `revisor` (Opus): lee el diff con un foco (bugs, convenciones, fallos silenciosos). No edita.
+- `revisor` (Opus): revisa el cambio y el código conectado con un foco (correctitud, estructura, convenciones). No edita.
 
 ## Comandos del kit
 - `/retomar` dónde estamos, propuestas de entorno pendientes
 - `/fase` implementar la siguiente fase del roadmap
 - `/tarea <qué>` todo lo que no es una fase: bug, cambio chico, refactor, investigación
-- `/revisar` review de alta señal del diff (lo llaman `/fase` y `/tarea`; también sirve suelto)
+- `/revisar` review de correctitud y estructura del cambio (lo llaman `/fase` y `/tarea`; también sirve suelto)
 - `/commit` commits por grupo lógico + registro de la sesión en `SYNC.md`
 
 ## Contexto

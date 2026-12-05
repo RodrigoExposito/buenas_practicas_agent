@@ -25,9 +25,10 @@ Delegá al subagente **verificador** (contexto limpio, sin el razonamiento del p
 - **APROBADA** → seguí.
 
 ## 4. Review del diff
-Corré `/revisar` sobre los cambios sin commitear de la fase (tres revisores en paralelo y validación).
+Corré `/revisar` sobre los cambios sin commitear de la fase (correctitud y estructura en paralelo, y validación de lo que bloquea).
 - **SIN HALLAZGOS** → seguí.
-- **CON HALLAZGOS** → volvé al paso 2 con la tabla de hallazgos confirmados, y después repetí el paso 3. Cuenta dentro de las 2 vueltas.
+- **SOLO MEJORAS** → seguí. Las mejoras van a **Pendientes** de `SYNC.md`.
+- **BLOQUEA** → volvé al paso 2 con los hallazgos que bloquean, y después repetí el paso 3. Cuenta dentro de las 2 vueltas.
 
 ## 5. Gate de flujos críticos
 Corré `python3 scripts/critical-flows.py check --strict` solo sobre los CF que toca la fase y `python3 scripts/critical-flows.py run`.

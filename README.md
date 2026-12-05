@@ -144,7 +144,7 @@ No toca código de producto.
 │       ├── ai-lint.py           huellas IA en texto
 │       └── clean-assets.sh      metadata IA en imágenes/video (exiftool/ffmpeg)
 ├── agents/   arquitecto (opus) · programador (sonnet, cambio mínimo) · verificador (sonnet, QA en navegador)
-│             revisor (opus, lee el diff con un foco)
+│             revisor (opus, correctitud y estructura, lee más allá del diff)
 └── commands/ retomar · fase · tarea · revisar · commit (haiku)
 
 opcionales/commands/   humanizar · auditarsesion · postdeploy · revisarcomponente   (--con-opcionales)
@@ -165,6 +165,7 @@ Sale de medir el uso real del kit: de nueve comandos se usaban tres, y la mayor 
 | 6 | El instalador **retira** los comandos que ya no se usan a `~/.claude/.kit-retirados-<fecha>/` | `install.sh` |
 | 7 | **Programador: reusar antes de escribir.** Busca callers, usa lo que ya existe en el repo, la librería estándar o una dependencia instalada, y recién después escribe el mínimo. Nunca recorta validación, errores, seguridad ni accesibilidad | `agents/programador.md` |
 | 8 | **Tests condicionales.** Test primero siempre en flujos críticos; en bugs y lógica nueva, cuando hay un camino barato; en cambios triviales, ninguno. Mejor ningún test que uno que prueba mocks | `agents/programador.md` |
+| 9 | **Review que mira estructura.** `/revisar` lee los callers y helpers fuera del diff y suma un foco `estructura` que puede bloquear: duplicados de algo que ya existe, casos especiales pegados en flujos ajenos, lógica en la capa equivocada, archivos que pasan el límite. Los hallazgos salen numerados y en lenguaje simple. Solo se valida lo que bloquea | `agents/revisor.md`, `commands/revisar.md` |
 
 Los umbrales de `/tarea` (~5 archivos para ser fase, ~50 líneas para pedir review) son un punto de partida, no una medición. Ajustalos con el uso.
 
@@ -192,7 +193,7 @@ Notas:
 - El hook de edición solo corre herramientas que el proyecto ya tiene instaladas (prettier, eslint, tsc, ruff).
   Sin ninguna, no hace nada. `POST_EDIT_TSC=0` saltea el chequeo de tipos si tsc es lento en tu proyecto.
   Usa `.venv/bin/ruff` si existe, porque los hooks heredan el PATH del shell y no el del entorno virtual.
-- El `revisor` usa Opus: cada `/revisar` lanza tres revisores y una validación por hallazgo. Si el costo pesa, cambiá `model:` a `sonnet` en `agents/revisor.md`.
+- El `revisor` usa Opus. Desde v4 cada `/revisar` lanza dos o tres revisores y valida solo los hallazgos que bloquean. Si el costo pesa, cambiá `model:` a `sonnet` en `agents/revisor.md`.
 - El workflow de CI necesita el secret `ANTHROPIC_API_KEY` y consume tokens en cada PR. No pushea ni mergea.
 - Proyectos creados con v2: copiá `scripts/post-edit.sh` y agregá el bloque `PostToolUse` de `templates/settings.json`
   a mano; los agentes y comandos se actualizan solos al reinstalar.
