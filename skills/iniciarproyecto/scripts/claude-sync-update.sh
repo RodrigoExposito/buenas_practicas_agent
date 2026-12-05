@@ -49,6 +49,8 @@ if [ -f "$manifest" ] && [ -n "$prev" ] && git cat-file -e "$prev^{commit}" 2>/d
   while IFS= read -r pat; do
     case "$pat" in ''|'#'*) continue ;; esac
     while IFS= read -r f; do
+      # $pat va sin comillas a propósito: las líneas del manifiesto son globs (docs/*.md).
+      # shellcheck disable=SC2254
       [ -n "$f" ] && case "$f" in $pat) echo "  - $f"; found=1 ;; esac
     done <<< "$changed"
   done < "$manifest"
