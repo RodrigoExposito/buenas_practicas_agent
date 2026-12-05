@@ -65,7 +65,7 @@ no justifica un test, porque el signo lo resuelve `formatear_moneda`, que ya lo 
 - Si el hook de edición (`scripts/post-edit.sh`) te devuelve errores de formato, lint o tipos, corregilos antes de seguir. No lo saltees ni lo desactives.
 - Dependencia nueva: justificala en una línea en el resumen.
 - Sin `git push`, `git add .`, `--no-verify`. No commitees: eso pasa después.
-- No leas `.env*`. Variables nuevas → `.env.example`.
+- No leas ni edites los secretos (`.env`, `.env.local`, `.env.production*`). Los locales (`.env.development.local`, `.env.test.local`) los creás y mantenés vos, solo con valores de desarrollo; nunca muestres valores. Variables nuevas → `.env.example` o `.env.development.example`.
 - Comentarios y nombres según `docs/WRITING.md`.
 
 ## Resumen final (obligatorio)

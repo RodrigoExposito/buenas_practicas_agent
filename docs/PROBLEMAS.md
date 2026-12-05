@@ -167,7 +167,9 @@ disponible. Fuentes: `agents/programador.md`, `agents/verificador.md`, `commands
 **Solución:**
 
 1. Lee la causa: el agente la escribe exacta.
-2. Resuélvela tú: agrega la clave al `.env`, levanta el servicio, conecta la red, aprueba el MCP.
+2. Resuélvela tú: completa el valor secreto que te pide (el archivo ya lo crea el agente), levanta el
+   servicio, conecta la red, aprueba el MCP. Los archivos de entorno locales (`.env.development.local`,
+   `.env.test.local`) los crea y completa el agente.
 3. Pide seguir. Por ejemplo: `ya agregué DATABASE_URL al .env, sigue con la fase`.
 
 `scripts/smoke-test.sh` también usa la palabra: `BLOQUEO: curl no está instalado` o
