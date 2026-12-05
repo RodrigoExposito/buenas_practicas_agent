@@ -212,8 +212,9 @@ Si más adelante necesitas volver a iniciar sesión, dentro de Claude Code escri
    ```bash
    ./install.sh
    ```
-   Al final debería verse `Kit /iniciarproyecto v4 → ` seguido de la carpeta, y un resumen con
-   cuántos archivos instaló. Si aparece `AVISO: faltan en el sistema`, mira
+   Primero revisa que tengas todo lo necesario: cada herramienta encontrada aparece con `✓`.
+   Al final debería verse `Kit /iniciarproyecto v4.1.0 → ` seguido de la carpeta, `✓ instalado` y
+   un resumen con cuántos archivos instaló. Si aparece una línea con `✗ error` o `! aviso`, mira
    [PROBLEMAS.md](PROBLEMAS.md#aviso-instalador).
 
 El kit queda instalado en `~/.claude`, la carpeta de configuración de Claude Code. La carpeta

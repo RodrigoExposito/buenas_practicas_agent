@@ -25,6 +25,8 @@ git clone https://github.com/RodrigoExposito/buenas_practicas_agent.git && cd bu
 ./install.sh --dry-run     # muestra qué va a crear o reemplazar
 ./install.sh               # instala en ~/.claude (backup .bak-<fecha> de lo que difiera)
 ./install.sh --con-opcionales   # suma /humanizar, /auditarsesion, /postdeploy y /revisarcomponente
+./install.sh --version     # versión del kit (archivo VERSION)
+./uninstall.sh --dry-run   # muestra qué borraría; sin --dry-run pide confirmación (--yes la saltea)
 ```
 
 1. Reiniciá Claude Code.

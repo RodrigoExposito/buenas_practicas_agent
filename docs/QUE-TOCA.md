@@ -9,6 +9,7 @@ Cada afirmación indica el archivo del kit donde se puede comprobar.
 
 `./install.sh` copia archivos dentro de `~/.claude`, la carpeta de configuración de Claude Code.
 No toca nada fuera de ella. Si defines la variable `CLAUDE_HOME`, usa esa carpeta en su lugar.
+La lista sale de `lib/kit-files.sh`, la misma que usa `uninstall.sh` para desinstalar.
 Fuente: `install.sh`.
 
 Siempre:
@@ -85,12 +86,26 @@ Nunca borra archivos. Para ver qué haría sin cambiar nada:
 
 Cómo volver atrás: [PROBLEMAS.md](PROBLEMAS.md#volver-atras).
 
+<a id="desinstalar"></a>
+### Cómo desinstalar
+
+```bash
+./uninstall.sh
+```
+
+Borra solo los archivos de la lista de arriba, y solo si siguen iguales a los del kit: si editaste
+uno, lo deja y te avisa. Pide confirmación (`--yes` la saltea) y acepta `--dry-run`. No toca los
+backups `.bak-<fecha>` ni `.kit-retirados-<fecha>`, ni las carpetas `agents/`, `commands/` y
+`skills/`, ni tus proyectos. Fuente: `uninstall.sh`.
+
 ### Qué no hace
 
-- **No manda nada a internet.** `install.sh` solo copia archivos locales. El único script del kit que
-  hace pedidos de red es `scripts/smoke-test.sh`, y solo a la URL que le pases para probar tu app
-  publicada.
-- No instala programas ni dependencias. Si falta `git`, `python3`, `node` o `npx`, solo avisa.
+- **No manda nada a internet.** `install.sh` y `uninstall.sh` solo leen y copian archivos locales.
+  El único script del kit que hace pedidos de red es `scripts/smoke-test.sh`, y solo a la URL que le
+  pases para probar tu app publicada.
+- No instala programas ni dependencias. Antes de copiar nada revisa `git`, `python3` (3.9 o más),
+  `node`, `npx` y `claude`, y te muestra el comando para instalar lo que falte. Si falta `git` o
+  `python3`, se detiene sin escribir nada; el resto solo lo avisa.
 - No cambia la configuración global de Claude Code (`~/.claude/settings.json`).
 
 ## En cada proyecto

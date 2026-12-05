@@ -83,19 +83,43 @@ Reinicia Claude Code. El formato y el lint siguen corriendo; los errores de tipo
 verificación de cada fase.
 
 <a id="aviso-instalador"></a>
-## El instalador dice `AVISO: faltan en el sistema`
+## El instalador dice `✗ error: falta…` o `! aviso: falta…`
 
-**Síntoma:** al final de `./install.sh` aparece una línea como:
+**Síntoma:** al empezar, `./install.sh` revisa tus herramientas y muestra líneas como:
 
 ```
-  AVISO: faltan en el sistema: node npx
+✗ error: falta git. Instálalo con: brew install git
+! aviso: falta node. Lo usa el MCP de Playwright para probar apps web. Instálalo con: brew install node
 ```
 
-**Causa:** el kit se instaló, pero falta un programa que usa después. `git` y `python3` los usan
-los scripts y los hooks; `node` y `npx`, el MCP de Playwright.
+**Causa:** falta un programa que el kit necesita. Fuente: `install.sh`, función `preflight`.
 
-**Solución:** instala lo que falte siguiendo el
-[Paso 1 de EMPEZAR.md](EMPEZAR.md#paso-1). No hace falta reinstalar el kit.
+- **`✗ error`** (`git`, o `python3` menor que 3.9): sin esto el kit no funciona. El instalador se
+  detiene con `No se instaló nada` y no toca tu computadora.
+- **`! aviso`** (`node`, `npx` o `claude`): el kit se instala igual. Sin `node` y `npx`, Claude no puede
+  probar apps web en el navegador. Sin `claude`, falta instalar Claude Code.
+
+**Solución:**
+
+1. Ejecuta el comando que muestra la misma línea, después de `Instálalo con:`.
+2. Si falta `claude`, sigue el [Paso 2 de EMPEZAR.md](EMPEZAR.md#paso-2).
+3. Vuelve a ejecutar el instalador:
+   ```bash
+   ./install.sh
+   ```
+
+Guía completa de cada herramienta: [Paso 1 de EMPEZAR.md](EMPEZAR.md#paso-1).
+
+<a id="git-bash"></a>
+## El instalador dice que no funciona en Git Bash, MSYS ni Cygwin
+
+**Síntoma:** en Windows, `./install.sh` muestra
+`✗ error: este instalador no funciona en Git Bash, MSYS ni Cygwin.`
+
+**Causa:** el kit necesita un Linux de verdad. En Windows, eso es WSL.
+
+**Solución:** instala WSL y ejecuta el instalador desde la ventana de Ubuntu, siguiendo
+[la sección Windows de EMPEZAR.md](EMPEZAR.md#windows).
 
 Si ves `opcional: exiftool (para clean-assets.sh)` o `opcional: ffmpeg`, puedes ignorarlo. Solo hacen
 falta para limpiar metadatos de imágenes y videos generados con IA.
@@ -107,7 +131,7 @@ falta para limpiar metadatos de imágenes y videos generados con IA.
 
 **Causa:** escribiste una opción que no existe.
 
-**Solución:** las opciones válidas son `--dry-run` y `--con-opcionales`. Para verlas:
+**Solución:** las opciones válidas son `--dry-run`, `--con-opcionales` y `--version`. Para verlas:
 
 ```bash
 ./install.sh --help
@@ -197,3 +221,31 @@ Fuente: `install.sh`.
    mv ~/.claude/.kit-retirados-20261205-110000/commands/rescate.md ~/.claude/commands/
    ```
 4. Reinicia Claude Code.
+
+<a id="desinstalar"></a>
+## Quieres desinstalar el kit
+
+**Síntoma:** ya no quieres usar el kit.
+
+**Solución:**
+
+1. Entra a la carpeta del kit:
+   ```bash
+   cd ~/buenas_practicas_agent
+   ```
+2. Mira qué borraría, sin borrar nada:
+   ```bash
+   ./uninstall.sh --dry-run
+   ```
+3. Desinstala. Te pide confirmar antes de borrar:
+   ```bash
+   ./uninstall.sh
+   ```
+4. Reinicia Claude Code.
+
+Solo borra los archivos que instaló el kit, y solo si siguen iguales a los del kit. Si editaste
+alguno, lo deja y te avisa con `! aviso: no se borra…`. Los backups `.bak-<fecha>` y las carpetas
+`.kit-retirados-<fecha>` quedan: con ellos puedes recuperar lo que tenías antes de instalar
+(ver [Quieres volver a la versión anterior](#volver-atras)). Fuente: `uninstall.sh`.
+
+Tus proyectos no se tocan. Lo que `/iniciarproyecto` creó en cada uno queda ahí.

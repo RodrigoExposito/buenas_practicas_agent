@@ -45,6 +45,8 @@ etapa para que apruebes. Si ya tienes un proyecto, ejecuta `/iniciarproyecto` de
 
 ¿Nunca usaste Claude Code? → [docs/EMPEZAR.md](docs/EMPEZAR.md)
 
+Para desinstalar: `./uninstall.sh` ([qué borra](docs/QUE-TOCA.md#desinstalar)).
+
 ## Qué obtienes
 
 | Archivo | Qué es |
@@ -99,9 +101,8 @@ un flujo crítico.
 
 <!--
 Pendientes (los links ya apuntan a su ruta final):
-- Se crea en Fase 2: docs/EMPEZAR.md, docs/PROBLEMAS.md, docs/COSTOS.md, docs/QUE-TOCA.md,
-  CONTRIBUTING.md, ejemplos/facturas-freelance/, resto de docs/GLOSARIO.md.
-- Se crea en Fase 3: docs/assets/demo.gif, .github/workflows/ci.yml.
+- Se crea en Fase 3: docs/assets/demo.gif, ejemplos/facturas-freelance/.
+- Se crea en Fase 5: CONTRIBUTING.md, .github/workflows/ci.yml.
 -->
 
 ## Licencia
