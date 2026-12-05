@@ -66,7 +66,7 @@ CONVENTIONAL = re.compile(r"^(feat|fix|refactor|test|docs|chore|perf|build|ci|st
 
 
 def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True).stdout
+    return subprocess.run(cmd, capture_output=True, text=True, check=False).stdout
 
 
 def is_text(path):

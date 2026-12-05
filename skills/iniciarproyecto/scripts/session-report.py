@@ -28,7 +28,7 @@ def repo_root():
     try:
         return subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
                               text=True, check=True).stdout.strip()
-    except Exception:
+    except (subprocess.CalledProcessError, OSError):
         return os.getcwd()
 
 
@@ -44,7 +44,7 @@ def transcript_dir(root):
                     for line in fh:
                         if json.loads(line).get("cwd") == root:
                             return d
-            except Exception:
+            except (OSError, ValueError, AttributeError):  # ilegible o no es JSON de transcripción
                 continue
     return None
 
@@ -107,8 +107,8 @@ def analyze(files):
                             heavy.append((n, name))
                         elif isinstance(c, dict) and c.get("type") == "text":
                             turns += 1
-    return dict(usage=usage, tools=tools, result_chars=result_chars, heavy=sorted(heavy, reverse=True)[:5],
-                reads=reads, peak=peak, turns=turns, sidechain=sidechain_calls)
+    return {"usage": usage, "tools": tools, "result_chars": result_chars, "heavy": sorted(heavy, reverse=True)[:5],
+            "reads": reads, "peak": peak, "turns": turns, "sidechain": sidechain_calls}
 
 
 def configured_mcps(root):
@@ -116,7 +116,7 @@ def configured_mcps(root):
     try:
         with open(p, encoding="utf-8") as fh:
             return list((json.load(fh).get("mcpServers") or {}).keys())
-    except Exception:
+    except (OSError, ValueError, AttributeError):
         return []
 
 
