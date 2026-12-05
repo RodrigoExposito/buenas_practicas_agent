@@ -31,7 +31,7 @@ El test debe contener el ID (ej. `describe("CF-01 ...")`).
 | Playwright MCP | QA de navegador del verificador | navigate, click, screenshot, resize | ADR 0001 |
 
 ## Smoke post-deploy
-Rutas en `smoke.txt`; se corren con `/postdeploy`.
+Rutas en `smoke.txt`; se corren con `bash scripts/smoke-test.sh <url>` (o con `/postdeploy` si instalaste los opcionales).
 
 ## Decisiones
 Ver `docs/adr/`.

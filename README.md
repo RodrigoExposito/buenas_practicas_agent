@@ -1,4 +1,4 @@
-# Kit /iniciarproyecto · v3
+# Kit /iniciarproyecto · v4
 
 Un comando para arrancar (o hacer retrofit de) un proyecto con plan, estructura, roles de modelo,
 controles, observabilidad y protocolo de sync.
@@ -8,8 +8,8 @@ Principio: **los agentes hacen el trabajo; vos especificás, observás y control
 | Pilar | Qué lo implementa |
 |-------|-------------------|
 | Especificar | `PRODUCT.md`, `ARCHITECTURE.md`, `ROADMAP.md`, ADRs, `AGENTS.md`, skills `convenciones-*` |
-| Observar | `/auditarsesion` (transcripciones locales), telemetría OTel opcional, `docs/HARNESS.md` |
-| Controlar | `permissions` deny/ask, hooks de git, hook de edición (formato, lint, tipos), review del diff con `/revisar`, lista blanca de MCPs, gate de flujos críticos, prueba humana, push manual |
+| Observar | `docs/HARNESS.md` (fricciones del entorno, se aprueban en `/retomar`), log de sesiones en `SYNC.md`, `/auditarsesion` y telemetría OTel opcionales |
+| Controlar | `permissions` deny/ask, hooks de git, hook de edición (formato, lint, tipos), review del diff con `/revisar`, lista blanca de MCPs, gate de flujos críticos, prueba humana en flujos críticos, push manual |
 
 ---
 
@@ -19,6 +19,7 @@ Principio: **los agentes hacen el trabajo; vos especificás, observás y control
 git clone https://github.com/RodrigoExposito/buenas_practicas_agent.git && cd buenas_practicas_agent
 ./install.sh --dry-run     # muestra qué va a crear o reemplazar
 ./install.sh               # instala en ~/.claude (backup .bak-<fecha> de lo que difiera)
+./install.sh --con-opcionales   # suma /humanizar, /auditarsesion, /postdeploy y /revisarcomponente
 ```
 
 1. Reiniciá Claude Code.
@@ -52,41 +53,54 @@ Recorre 8 etapas y **para al final de cada una** para que apruebes:
 Al terminar: **reiniciá Claude Code** para que tome `.claude/settings.json` y `.mcp.json`
 (la primera vez te pide aprobar el MCP de Playwright).
 
-## 3. Ciclo por fase (una sesión por fase)
+## 3. Trabajo diario
+
+Cinco comandos. Una sesión por fase o por tarea.
 
 ```
 /clear
-/retomar          → estado, fase siguiente, CF que toca, riesgos
-/fase             → programador (TDD) → verificador (tests + navegador desktop/móvil)
-                    → /revisar (3 revisores + validación) → gate de flujos críticos
-                    → TU prueba manual → /commit
-/cerrarsesion     → log, lecciones del entorno, vigencia de AGENTS.md, SYNC.md commiteado, qué re-subir
+/retomar          → estado, qué sigue, CF que toca, propuestas de entorno pendientes
+/fase             → feature del roadmap: programador → verificador → /revisar
+                    → gate de flujos críticos → prueba humana si toca un CF → /commit
+/tarea <qué>      → todo lo demás: bug, cambio chico, refactor, investigación
+/commit           → commits por grupo lógico + línea en el log de SYNC.md
 git push          → vos
 ```
 
-Qué hacés vos en cada fase:
-1. Leer el resumen de `/retomar` (10 segundos).
+`/tarea` clasifica el encargo y toma el camino corto:
+
+| Tipo | Camino |
+|------|--------|
+| investigación | solo lectura; responde con `archivo:línea` o con el registro de git y los ADRs |
+| bug | reproducir → causa raíz con evidencia → test de regresión si es barato → arreglo mínimo |
+| cambio | reusar lo que existe → el diff más chico que resuelve el pedido completo |
+| refactor | tests en verde antes → borrar, después reorganizar → los mismos tests después |
+
+Si el encargo es una feature nueva o toca más de ~5 archivos, `/tarea` frena y lo manda al roadmap.
+
+Qué hacés vos:
+1. Leer el resumen de `/retomar` y aprobar o descartar las propuestas de entorno que muestre.
 2. Si el programador o el verificador reportan **BLOQUEO**, resolverlo (dar acceso, datos, levantar un servicio).
-3. Probar a mano el checklist que te muestra `/fase` y confirmar.
-4. Aprobar o rechazar los cambios de entorno que propone `/cerrarsesion`.
-5. `git push`.
+3. Probar a mano **solo cuando el cambio toca un flujo crítico**. El resto se cierra con la evidencia del verificador.
+4. `git push`.
 
 ## 4. Deploy
 
 ```
-/postdeploy https://mi-app.vercel.app
+bash scripts/smoke-test.sh https://mi-app.vercel.app
 ```
-Smoke HTTP de `smoke.txt` + recorrido de flujos críticos en producción (solo lectura, desktop y móvil).
-Veredicto: SANO / DEGRADADO / CAÍDO. Si no está sano → `/rescate`.
+Smoke HTTP de las rutas de `smoke.txt`. Con los opcionales instalados, `/postdeploy <url>` suma el recorrido de
+flujos críticos en producción (solo lectura, desktop y móvil) y un veredicto SANO / DEGRADADO / CAÍDO.
 
-## 5. Mantenimiento del entorno
+## 5. Opcionales
+
+Se instalan con `./install.sh --con-opcionales`. No forman parte del flujo diario.
 
 | Cuándo | Comando |
 |--------|---------|
 | Una sesión se sintió lenta, cara o confusa | `/auditarsesion` (o `--last 5`) |
-| Algo se rompió o una fase no converge en 2 vueltas | `/rescate <síntoma>` |
+| Después de un deploy | `/postdeploy <url>` |
 | Antes de instalar una skill/agente/plugin/MCP ajeno | `/revisarcomponente <carpeta o repo>` |
-| Querés una segunda lectura de un diff fuera de `/fase` | `/revisar` (o `/revisar main..HEAD`) |
 | Antes de publicar o mostrar el repo | `/humanizar` (incluye el preflight de publicación) |
 | Imágenes/video generados con IA | `bash scripts/clean-assets.sh public` |
 
@@ -131,9 +145,29 @@ No toca código de producto.
 │       └── clean-assets.sh      metadata IA en imágenes/video (exiftool/ffmpeg)
 ├── agents/   arquitecto (opus) · programador (sonnet) · verificador (sonnet, QA en navegador)
 │             revisor (opus, lee el diff con un foco)
-└── commands/ retomar · fase · commit (haiku) · cerrarsesion · rescate (opus) · humanizar
-              auditarsesion · postdeploy · revisarcomponente · revisar
+└── commands/ retomar · fase · tarea · revisar · commit (haiku)
+
+opcionales/commands/   humanizar · auditarsesion · postdeploy · revisarcomponente   (--con-opcionales)
 ```
+
+## Qué cambió en v4
+
+Sale de medir el uso real del kit: de nueve comandos se usaban tres, y la mayor parte del trabajo
+(arreglos, ajustes, entender código) pasaba por fuera de `/fase` porque no había otro camino.
+
+| # | Cambio | Dónde |
+|---|--------|-------|
+| 1 | **`/tarea`**: un camino corto para bug, cambio chico, refactor e investigación. Absorbe a `/rescate` | `commands/tarea.md` |
+| 2 | **El cierre va dentro de `/commit`**: línea en el log de `SYNC.md` y lista de docs a re-subir. `/cerrarsesion` deja de existir | `commands/commit.md` |
+| 3 | **Fricciones del entorno** se anotan como `propuesta` al terminar `/fase` o `/tarea` y se aprueban en `/retomar` | `fase.md`, `tarea.md`, `retomar.md`, `HARNESS.md` |
+| 4 | **Prueba humana solo si se toca un flujo crítico** | `commands/fase.md`, `commands/tarea.md` |
+| 5 | **Cuatro comandos pasan a opcionales** | `opcionales/commands/`, `install.sh --con-opcionales` |
+| 6 | El instalador **retira** los comandos que ya no se usan a `~/.claude/.kit-retirados-<fecha>/` | `install.sh` |
+
+Los umbrales de `/tarea` (~5 archivos para ser fase, ~50 líneas para pedir review) son un punto de partida, no una medición. Ajustalos con el uso.
+
+Proyectos creados con v3: los comandos se actualizan solos al reinstalar. La lista de comandos en el `CLAUDE.md`
+del proyecto queda vieja; copiá el bloque "Comandos del kit" de `templates/CLAUDE.md`.
 
 ## Qué cambió en v3
 
@@ -179,8 +213,8 @@ Notas:
 Además: permisos `ask` para instalar dependencias, deploy y `curl`; detección de claves en el diff;
 `clean-assets.sh` usa exiftool/ffmpeg (ya no requiere `--with-assets` ni uv).
 
-**Decisión deliberada:** el kit mantiene la prueba humana en cada fase y el push manual.
-La review la hacen agentes, pero el merge y el push los decide una persona.
+**Decisión deliberada:** el push es manual. La review la hacen agentes, pero el merge y el push los decide una persona.
+(Hasta v3 la prueba humana era en cada fase; desde v4 es solo cuando se toca un flujo crítico.)
 
 ## Telemetría OpenTelemetry (opcional)
 

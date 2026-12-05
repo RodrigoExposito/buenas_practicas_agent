@@ -1,6 +1,6 @@
 # Rúbrica de AGENTS.md / CLAUDE.md
 
-La usa `/cerrarsesion` para decidir qué agregar, qué corregir y qué borrar.
+La usan `/retomar` y el arquitecto para decidir qué agregar, qué corregir y qué borrar.
 Principio: el archivo viaja en cada request. Cada línea tiene que ganarse el lugar.
 
 ## Puntaje (100)

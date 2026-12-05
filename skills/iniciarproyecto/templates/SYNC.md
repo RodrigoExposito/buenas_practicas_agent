@@ -19,4 +19,4 @@ updated: (nunca)
 - 
 
 ## Log de sesiones
-<!-- Una línea por sesión: fecha · fase · resultado · próximo paso -->
+<!-- Una línea por sesión, la escribe /commit: fecha · fase o tipo de tarea · resultado · próximo paso -->

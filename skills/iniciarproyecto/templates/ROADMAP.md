@@ -40,4 +40,4 @@ Estados: `[ ]` pendiente · `[~]` en curso · `[x]` hecha (con prueba humana)
 **Aceptación:**
 - [ ] Sin errores en consola · responsive en móvil · formularios validados
 - [ ] Variables de entorno cargadas en el proveedor (no en el repo)
-- [ ] `/postdeploy` en verde contra la URL de producción
+- [ ] `bash scripts/smoke-test.sh <url de producción>` en verde

@@ -9,16 +9,15 @@
 - `revisor` (Opus): lee el diff con un foco (bugs, convenciones, fallos silenciosos). No edita.
 
 ## Comandos del kit
-- `/retomar` dónde estamos · `/fase` implementar la siguiente fase · `/commit` commits por grupo lógico
-- `/revisar` review de alta señal del diff (lo llama `/fase`; también sirve suelto)
-- `/cerrarsesion` log + lecciones del entorno · `/rescate` cuando algo se rompió
-- `/auditarsesion` dónde se fue el contexto y qué abaratar · `/postdeploy` smoke en producción
-- `/revisarcomponente <ruta>` antes de instalar una skill/agente/plugin de terceros
-- `/humanizar` limpiar huella IA en comentarios, docs y commits no pusheados
+- `/retomar` dónde estamos, propuestas de entorno pendientes
+- `/fase` implementar la siguiente fase del roadmap
+- `/tarea <qué>` todo lo que no es una fase: bug, cambio chico, refactor, investigación
+- `/revisar` review de alta señal del diff (lo llaman `/fase` y `/tarea`; también sirve suelto)
+- `/commit` commits por grupo lógico + registro de la sesión en `SYNC.md`
 
 ## Contexto
 - Brief automático al iniciar sesión (hook `SessionStart` → `scripts/claude-sync.sh`).
-- Si el contexto pasa ~60%, terminá la unidad de trabajo y sugerí `/cerrarsesion` + `/clear`. No hagas `/compact` en medio de una fase.
+- Si el contexto pasa ~60%, terminá la unidad de trabajo y sugerí `/commit` + `/clear`. No hagas `/compact` en medio de una fase.
 - Exploración amplia (buscar en muchos archivos) → subagente, para no ensuciar el hilo principal.
 
 ## Hooks

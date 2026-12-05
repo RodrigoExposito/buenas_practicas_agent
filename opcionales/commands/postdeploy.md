@@ -17,5 +17,5 @@ URL: `$ARGUMENTS`. Si está vacía, pedila (no la adivines).
    Consola/red: <...>
    Veredicto: SANO | DEGRADADO | CAÍDO
    ```
-4. Si está DEGRADADO o CAÍDO: proponé `/rescate` con el síntoma y, si el deploy anterior estaba sano, recordá cómo hacer rollback en el proveedor (lo ejecuta el humano).
+4. Si está DEGRADADO o CAÍDO: proponé `/tarea` con el síntoma y, si el deploy anterior estaba sano, recordá cómo hacer rollback en el proveedor (lo ejecuta el humano).
 5. Registrá una línea en el log de `SYNC.md` con `bash scripts/claude-sync-update.sh --log "postdeploy <veredicto> <url>"`.

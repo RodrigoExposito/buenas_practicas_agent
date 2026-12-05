@@ -150,9 +150,10 @@ Después: `bash scripts/claude-sync-update.sh --commit`.
 
 Cerrá con el paso a paso para el usuario:
 ```
-/clear  →  /retomar  →  /fase  →  /cerrarsesion  →  git push (vos)
+/clear  →  /retomar  →  /fase  →  git push (vos)
 ```
-`/fase` encadena: programador → verificador → `/revisar` → gate de flujos críticos → prueba humana → `/commit`.
+`/fase` encadena: programador → verificador → `/revisar` → gate de flujos críticos → prueba humana (solo si toca un CF) → `/commit`.
+Para lo que no es una fase del roadmap (bug, cambio chico, refactor, investigación): `/tarea <qué>`.
 Y recordá: reiniciar Claude Code para que tome `.claude/settings.json` y `.mcp.json`.
 
 ---

@@ -183,7 +183,7 @@ def render(data, root, files):
     if ctx_files:
         rec.append(f"{', '.join(ctx_files)} se releyó 3+ veces aunque ya entra solo al contexto: agregá en CLAUDE.md 'no releer AGENTS.md salvo cambios'.")
     out += ["", "## Recomendaciones"] + ([f"- {r}" for r in rec] or ["- Sin alertas. El entorno está liviano."])
-    out += ["", "_Llevar las que apliquen a docs/HARNESS.md vía /cerrarsesion._"]
+    out += ["", "_Llevar las que apliquen a docs/HARNESS.md como propuestas._"]
     return "\n".join(out) + "\n"
 
 
