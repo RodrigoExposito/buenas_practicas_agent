@@ -102,7 +102,7 @@ un flujo crítico.
 <!--
 Pendientes (los links ya apuntan a su ruta final):
 - Se crea en Fase 3: docs/assets/demo.gif, ejemplos/facturas-freelance/.
-- Se crea en Fase 5: CONTRIBUTING.md, .github/workflows/ci.yml.
+  Al crearlos, sacarlos de PENDIENTES en tests/check-links.py.
 -->
 
 ## Licencia

@@ -5,16 +5,33 @@ Todos los cambios relevantes del kit se registran en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
-## [4.1.0] - sin fecha todavía
+## [Sin publicar]
 
-Sin cambios de comportamiento: documentación, onboarding, instalador y CI.
+## [4.1.0] - 2026-12-05
+
+Sin cambios de comportamiento en el flujo de trabajo: documentación, onboarding, instalador y CI.
+
+### Agregado
+- Guías para principiantes: `docs/EMPEZAR.md`, `docs/GLOSARIO.md`, `docs/PROBLEMAS.md`,
+  `docs/COSTOS.md` y `docs/QUE-TOCA.md`.
+- `uninstall.sh`: borra solo los archivos del kit que siguen sin editar, con `--dry-run` y confirmación.
+- `install.sh --version`, que lee el archivo `VERSION`.
+- Chequeo previo en `install.sh`: sistema operativo, `git`, `python3` (3.9 o más), `node`, `npx` y
+  `claude`, con el comando para instalar lo que falte.
+- CI en GitHub Actions (shellcheck, ruff, prueba del instalador y links), plantillas de issues y de
+  PR, `CONTRIBUTING.md` y `SECURITY.md`.
 
 ### Cambiado
 - El README pasa a ser una página de producto para quien nunca usó Claude Code.
 - El historial de versiones se muda a este archivo y la referencia técnica a `docs/REFERENCIA.md`.
+- `install.sh` se detiene sin escribir nada si falta `git` o `python3`. Antes avisaba al final.
+- La salida del instalador usa ✓ / ! / ✗ con texto, y color solo en una terminal sin `NO_COLOR`.
+- La lista de archivos del kit vive en `lib/kit-files.sh`, compartida por el instalador y el
+  desinstalador.
 
-### Agregado
-- `docs/GLOSARIO.md` con los primeros términos técnicos (MCP, ADR, flujo crítico, hook).
+### Corregido
+- Hallazgos de shellcheck (SC2254 en `claude-sync-update.sh`) y de ruff en `ai-lint.py` y
+  `session-report.py`, sin cambio de comportamiento.
 
 ## [4.0.0]
 
