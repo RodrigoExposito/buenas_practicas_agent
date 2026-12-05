@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Problemas frecuentes
+    url: https://github.com/RodrigoExposito/buenas_practicas_agent/blob/main/docs/PROBLEMAS.md
+    about: Antes de abrir un issue, mira si tu problema ya tiene solución aquí.
+  - name: Reportar un problema de seguridad
+    url: https://github.com/RodrigoExposito/buenas_practicas_agent/security/advisories/new
+    about: En privado, no en un issue público. Ver SECURITY.md.

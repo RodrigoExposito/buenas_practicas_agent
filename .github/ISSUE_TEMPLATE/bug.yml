@@ -1,0 +1,52 @@
+name: Algo no funciona
+description: Algo falló o no hizo lo que esperabas.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. No hay preguntas tontas: si te trabaste, a otra persona le va a pasar lo mismo.
+        Antes de seguir, mira si tu problema está en [PROBLEMAS.md](https://github.com/RodrigoExposito/buenas_practicas_agent/blob/main/docs/PROBLEMAS.md).
+  - type: dropdown
+    id: so
+    attributes:
+      label: Sistema operativo
+      options:
+        - macOS
+        - Linux
+        - Windows con WSL
+        - Otro
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del kit
+      description: "En la carpeta del kit, ejecuta `./install.sh --version` y pega lo que muestra."
+      placeholder: "4.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: que-hiciste
+    attributes:
+      label: Qué hiciste
+      description: Los pasos o comandos, en orden.
+      placeholder: |
+        1. Ejecuté ./install.sh
+        2. Abrí Claude Code y escribí /iniciarproyecto ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas que pasara
+    validations:
+      required: true
+  - type: textarea
+    id: paso
+    attributes:
+      label: Qué pasó
+      description: "Copia el mensaje exacto de la terminal si hubo uno. No incluyas claves ni contraseñas."
+      render: text
+    validations:
+      required: true

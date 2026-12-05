@@ -1,0 +1,26 @@
+name: Idea o mejora
+description: Algo que haría el kit más útil.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por proponer. El kit intenta mantenerse chico: cada línea tiene que evitar un error real.
+        Por eso ayuda mucho saber qué problema te pasó.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema tuviste
+      description: Qué estabas haciendo y qué salió mal o costó más de la cuenta.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué propones
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Qué hiciste mientras tanto (opcional)

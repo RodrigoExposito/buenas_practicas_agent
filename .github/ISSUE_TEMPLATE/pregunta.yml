@@ -1,0 +1,19 @@
+name: Pregunta
+description: Dudas sobre cómo usar el kit o Claude Code.
+labels: [pregunta]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No hay preguntas tontas. Si algo no se entiende, es que la documentación se puede mejorar.
+        Quizás la respuesta ya está en [EMPEZAR.md](https://github.com/RodrigoExposito/buenas_practicas_agent/blob/main/docs/EMPEZAR.md) o en el [glosario](https://github.com/RodrigoExposito/buenas_practicas_agent/blob/main/docs/GLOSARIO.md).
+  - type: textarea
+    id: pregunta
+    attributes:
+      label: Tu pregunta
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Qué estabas intentando hacer (opcional)
