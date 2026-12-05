@@ -4,7 +4,8 @@
 Uso:
   critical-flows.py check [--strict]   estado de cada CF (strict: exit 1 si falta alguno)
   critical-flows.py summary            una línea para el brief de sesión
-  critical-flows.py run                corre el comando "Tests críticos" de AGENTS.md (exit = el del comando)
+  critical-flows.py run                corre el comando "Tests críticos" de AGENTS.md (exit = el del comando;
+                                       sin CF definidos no corre nada y sale con 0)
 
 Un CF está "ok" si su archivo de test existe y menciona su ID (ej. describe("CF-01 ...")).
 """
@@ -72,6 +73,9 @@ def summary():
 
 
 def run():
+    if not flows():
+        print("critical-flows: no hay flujos críticos definidos, nada que correr")
+        return 0
     cmd = None
     if os.path.isfile(AGENTS):
         with open(AGENTS, encoding="utf-8") as fh:

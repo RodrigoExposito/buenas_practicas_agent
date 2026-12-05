@@ -35,11 +35,13 @@ o migraciones, agrega una dependencia o borra archivos.
 Solo lectura. Para "cómo funciona": recorré el flujo de punta a punta y citá `archivo:línea`.
 Para "por qué está así": la respuesta sale del registro (`git log`, `git blame`, `docs/adr/`, `SYNC.md`), no de suponer.
 Si el registro no lo dice, respondé "no hay registro del motivo" y lo que sí se puede inferir, marcado como inferencia.
-Si la búsqueda es amplia, delegala a un subagente de exploración. Saltá al paso 5.
+Si la búsqueda es amplia, delegala a un subagente de exploración. Saltá al paso 5 y terminá ahí: una investigación
+no escribe ningún archivo, tampoco `SYNC.md` ni `docs/HARNESS.md`. Lo que haya para anotar queda en el informe.
 
 ### bug
 1. **Reproducir**: comando y salida real. Si no se reproduce, decilo y pedí los pasos.
-2. **Acotar**: `git log --oneline -15` y `git diff --stat`. ¿Desde qué commit falla?
+2. **Acotar**: `git log --oneline -15` y `git diff --stat`. ¿Desde qué commit falla? Va en "Causa o cambio" del informe
+   (`desde <hash>` o `desde el origen`).
 3. **Causa raíz**: hasta 3 hipótesis, cada una con la prueba que la confirma o descarta, usando comandos de solo
    lectura o tests. La causa es el primer lugar donde el sistema se equivoca, no donde se nota.
    Si está en código compartido, se arregla ahí una vez, no en cada caller.
@@ -52,7 +54,8 @@ Si la búsqueda es amplia, delegala a un subagente de exploración. Saltá al pa
 ### cambio
 Antes de escribir: ¿ya existe en el repo algo que lo resuelve? Usalo como lo usa el código de alrededor.
 El diff más chico que resuelve el pedido completo, incluidos los callers, tests y fixtures que el cambio rompe.
-Test solo si agrega lógica no trivial (una rama, un loop, un parser, plata, seguridad, escritura de datos).
+Los tests los decide la tabla del programador: sí para una rama o una regla nueva, no para una composición directa de
+piezas que ya tienen test.
 
 ### refactor
 1. Corré los tests antes: tienen que estar en verde. Si nada cubre lo que vas a mover, primero un test que fije el
@@ -62,12 +65,13 @@ Test solo si agrega lógica no trivial (una rama, un loop, un parser, plata, seg
 
 ### Quién edita
 Delegá la edición al subagente **programador** con un encargo autocontenido:
-> No es una fase del ROADMAP. Encargo: <qué>. Archivos: <lista>. Callers a respetar: <lista>. Camino: <bug | cambio | refactor> según `/tarea`. Devolvé el resumen obligatorio con salidas reales y bloqueos.
+> No es una fase del ROADMAP. Encargo: <qué>. Archivos de producto: <lista>. Callers a respetar: <lista>. Camino: <bug | cambio | refactor> según `/tarea`. Si hace falta un test y cuál, lo decide tu tabla de tests. Devolvé el resumen obligatorio con salidas reales y bloqueos.
 
 ## 4. Probar y revisar
 - Corré tests y lint/types (comandos de `AGENTS.md`) y pegá la salida real. Nada es OK sin evidencia.
 - Si tocó un flujo crítico: `python3 scripts/critical-flows.py run`, y **prueba humana** con un checklist corto. Esperá confirmación.
-- Si cambió algo que el usuario ve en pantalla: subagente **verificador** sobre ese recorrido.
+- Si el proyecto tiene interfaz (web o app) y cambió un recorrido de usuario: subagente **verificador** sobre ese recorrido.
+  En librerías, CLIs y pipelines no aplica: verificá la salida con un comando y pegala.
 - `/revisar` si el diff pasa de ~50 líneas, toca un flujo crítico o cambia código con dos o más callers.
   Si no, salteala y decilo en el informe.
 - Si no converge en 2 vueltas: frená. Mostrá qué se probó y qué se descartó, y proponé partir el problema o
@@ -85,9 +89,11 @@ Fuera de alcance: <lo roto que viste y no tocaste | nada>
 Fricción de entorno: <qué te frenó que no era del código | ninguna>
 ```
 
-## 6. Cerrar
-- Lo de "Fuera de alcance" va a **Pendientes** de `SYNC.md`.
+## 6. Cerrar (solo si hubo ediciones)
+- Lo de "Fuera de alcance" va a **Pendientes** de `SYNC.md`. No lo commitees aparte: entra en el commit de sync que hace `/commit`.
 - Si hubo fricción de entorno, agregá una fila a `docs/HARNESS.md` con estado `propuesta` y el cambio concreto que
-  la evitaría. No lo apliques: se aprueba en el próximo `/retomar`. Si el mismo síntoma ya figura en la tabla,
-  la propuesta es un control determinista (hook, chequeo en pre-commit o permiso `deny`), no otra regla en prosa.
-- Si hubo ediciones: `/commit`, que también registra la sesión. El push lo hace el humano.
+  la evitaría. No lo apliques: se aprueba en el próximo `/retomar`.
+  - Si el síntoma ya tiene una fila `propuesta` sin aprobar: no la dupliques.
+  - Si ya tiene una fila `aplicada` y volvió a pasar: la regla no alcanzó. La propuesta nueva es un control
+    determinista (hook, chequeo en pre-commit o permiso `deny`), no otra regla en prosa.
+- `/commit`, que también registra la sesión. El push lo hace el humano.

@@ -11,7 +11,7 @@ Ejecutá UNA fase del roadmap. Fase pedida: `$ARGUMENTS` (si está vacío, la pr
 
 ## 2. Implementar
 Delegá al subagente **programador** con este encargo:
-> Implementá la fase "<nombre>" de ROADMAP.md siguiendo AGENTS.md y las skills convenciones-* que apliquen. TDD. Si toca CF-xx, el test crítico va primero. Devolvé el resumen obligatorio con salidas reales y bloqueos.
+> Implementá la fase "<nombre>" de ROADMAP.md siguiendo AGENTS.md y las skills convenciones-* que apliquen. Tests según tu tabla; si toca CF-xx, el test crítico va primero. Devolvé el resumen obligatorio con salidas reales y bloqueos.
 
 Si el programador reporta **BLOQUEOS**, frená y mostralos al humano antes de seguir.
 
@@ -43,6 +43,7 @@ Si no toca ninguno: no esperes. Mostrá la tabla de criterios con su evidencia y
 - Si algo del entorno frenó la fase (faltó contexto en AGENTS.md o en una skill, un permiso o un MCP bloqueó, el
   agente repitió un error que una regla habría evitado, o dijo que algo andaba y no era cierto), agregá una fila a
   `docs/HARNESS.md` con estado `propuesta` y el cambio concreto. No lo apliques: se aprueba en el próximo `/retomar`.
-  Si el mismo síntoma ya figura en la tabla, la propuesta es un control determinista (hook, chequeo en pre-commit o
-  permiso `deny`), no otra regla en prosa.
+  Si el síntoma ya tiene una fila `propuesta` sin aprobar, no la dupliques. Si ya tiene una fila `aplicada` y volvió
+  a pasar, la propuesta nueva es un control determinista (hook, chequeo en pre-commit o permiso `deny`), no otra
+  regla en prosa.
 - Corré `/commit`, que también registra la sesión.

@@ -6,8 +6,9 @@ allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git add:*), Bash(git c
 
 ## Commits
 1. `git status --porcelain` y `git diff --stat`. Si no hay cambios, decilo y terminá.
-2. Preguntá: ¿commit en la rama actual (`git branch --show-current`) o en una rama nueva? Si es nueva, proponé nombre `tipo/descripcion-corta`.
+2. Commiteá en la rama actual (`git branch --show-current`), sin preguntar. Rama nueva solo si el usuario la pidió; en ese caso proponé nombre `tipo/descripcion-corta`.
 3. Agrupá los cambios por **intención** (no por carpeta): una feature, su test y su doc van juntos; un fix aparte; tooling aparte.
+   Los cambios a `SYNC.md` no van en estos grupos: los commitea el paso 8.
 4. Mostrá el plan antes de ejecutar:
    ```
    1. feat(invoices): add due date filter   → app/invoices/page.tsx, tests/invoices.test.ts
@@ -28,5 +29,6 @@ Solo si existen `SYNC.md` y `scripts/claude-sync-update.sh`. Si no, salteá esta
 9. Mostrá la lista "Re-subir al Project de Claude" que imprime el script.
 
 ## Cierre
-10. `git log --oneline @{u}..HEAD 2>/dev/null || git log --oneline -5` para ver lo que falta pushear.
+10. `git status -sb` y leé la primera línea: `[ahead N]` son los commits que faltan pushear. Si la rama no tiene
+    upstream, decí "rama sin upstream: no se puede saber qué falta pushear" en vez de mostrar un log.
 11. Recordá: **el push lo hacés vos**, y `/clear` antes de la próxima fase o tarea.

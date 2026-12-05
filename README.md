@@ -60,7 +60,7 @@ Cinco comandos. Una sesión por fase o por tarea.
 ```
 /clear
 /retomar          → estado, qué sigue, CF que toca, propuestas de entorno pendientes
-/fase             → feature del roadmap: programador → verificador → /revisar
+/fase             → feature del roadmap: programador (reusa antes de escribir) → verificador → /revisar
                     → gate de flujos críticos → prueba humana si toca un CF → /commit
 /tarea <qué>      → todo lo demás: bug, cambio chico, refactor, investigación
 /commit           → commits por grupo lógico + línea en el log de SYNC.md
@@ -143,7 +143,7 @@ No toca código de producto.
 │       ├── review-component.py  escaneo estático de componentes de terceros
 │       ├── ai-lint.py           huellas IA en texto
 │       └── clean-assets.sh      metadata IA en imágenes/video (exiftool/ffmpeg)
-├── agents/   arquitecto (opus) · programador (sonnet) · verificador (sonnet, QA en navegador)
+├── agents/   arquitecto (opus) · programador (sonnet, cambio mínimo) · verificador (sonnet, QA en navegador)
 │             revisor (opus, lee el diff con un foco)
 └── commands/ retomar · fase · tarea · revisar · commit (haiku)
 
@@ -163,6 +163,8 @@ Sale de medir el uso real del kit: de nueve comandos se usaban tres, y la mayor 
 | 4 | **Prueba humana solo si se toca un flujo crítico** | `commands/fase.md`, `commands/tarea.md` |
 | 5 | **Cuatro comandos pasan a opcionales** | `opcionales/commands/`, `install.sh --con-opcionales` |
 | 6 | El instalador **retira** los comandos que ya no se usan a `~/.claude/.kit-retirados-<fecha>/` | `install.sh` |
+| 7 | **Programador: reusar antes de escribir.** Busca callers, usa lo que ya existe en el repo, la librería estándar o una dependencia instalada, y recién después escribe el mínimo. Nunca recorta validación, errores, seguridad ni accesibilidad | `agents/programador.md` |
+| 8 | **Tests condicionales.** Test primero siempre en flujos críticos; en bugs y lógica nueva, cuando hay un camino barato; en cambios triviales, ninguno. Mejor ningún test que uno que prueba mocks | `agents/programador.md` |
 
 Los umbrales de `/tarea` (~5 archivos para ser fase, ~50 líneas para pedir review) son un punto de partida, no una medición. Ajustalos con el uso.
 

@@ -4,7 +4,7 @@
 
 ## Roles de modelo
 - `arquitecto` (Opus): plan, datos, ADRs. No toca código de producto.
-- `programador` (Sonnet): implementa UNA fase con TDD.
+- `programador` (Sonnet): implementa UNA fase o tarea con el cambio más chico que la resuelve. Reusa antes de escribir.
 - `verificador` (Sonnet): QA ciego. No edita. Tests + navegador + flujos críticos.
 - `revisor` (Opus): lee el diff con un foco (bugs, convenciones, fallos silenciosos). No edita.
 
