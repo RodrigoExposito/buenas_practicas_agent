@@ -7,15 +7,6 @@ y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
-### Cambiado
-- Archivos de entorno en dos grupos. Los secretos (`.env`, `.env.local`, `.env.production*`) siguen
-  bloqueados para los agentes. Los locales (`.env.development.local`, `.env.test.local`) los crean y
-  mantienen los agentes, solo con valores de desarrollo; ya no se le pide al humano que los cree.
-- Si falta un archivo de secretos, el agente lo crea desde `.env.example` y pide solo los valores.
-- El arquitecto no escribe pasos previos para el humano que un agente puede hacer.
-- `.gitignore` y el hook `pre-commit` aceptan plantillas `.env.*.example` (por ejemplo
-  `.env.development.example`).
-
 ## [4.1.0] - 2026-12-05
 
 Sin cambios de comportamiento en el flujo de trabajo: documentación, onboarding, instalador y CI.

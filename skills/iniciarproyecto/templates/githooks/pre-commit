@@ -5,7 +5,7 @@ root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
 # 1. Secretos
-bad=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env($|\.)|\.pem$|\.key$|id_rsa' | grep -vE '\.env(\.[A-Za-z0-9_-]+)?\.example$' || true)
+bad=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env($|\.)|\.pem$|\.key$|id_rsa' | grep -v '\.env\.example$' || true)
 if [ -n "$bad" ]; then
   echo "pre-commit: archivos sensibles en stage:"; echo "$bad"
   echo "Sacalos con: git restore --staged <archivo>"

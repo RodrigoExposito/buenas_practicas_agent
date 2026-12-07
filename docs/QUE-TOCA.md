@@ -175,7 +175,6 @@ chequeo de cada archivo editado (`scripts/post-edit.sh`).
   publicaste (`scripts/smoke-test.sh`). Fuente: `templates/settings.json`, `ask`.
 - **No instala dependencias sin preguntar.** `npm install`, `npm i` y `npm uninstall` piden
   aprobación. Fuente: `templates/settings.json`, `ask`.
-- **No sube tus claves.** No puede leer ni editar los archivos con credenciales reales (`.env`,
-  `.env.local`, `.env.production*`), `.gitignore` los deja fuera de git y el hook
+- **No sube tus claves.** No puede leer `.env`, `.gitignore` lo deja fuera de git y el hook
   `pre-commit` frena claves en el código. Fuente: `templates/settings.json`, `templates/gitignore`,
   `templates/githooks/pre-commit`.

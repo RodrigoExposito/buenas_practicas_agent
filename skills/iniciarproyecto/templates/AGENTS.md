@@ -43,14 +43,7 @@ Nunca borres ni debilites un test crítico para que pase.
 - Si no pudiste verificar algo (sin red, sin permisos, comando que falla), decilo como **BLOQUEO** con la causa. No inventes que funcionó ni busques un atajo silencioso.
 - No agregues dependencias sin justificarlas en el resumen de la fase.
 - No hagas `git push`, `git add .`, `--no-verify` ni `reset --hard`.
-- Archivos de entorno, en dos grupos. Nunca muestres sus valores en la salida.
-  - **Secretos** (`.env`, `.env.local`, `.env.production*`): credenciales reales. No los leas ni los edites.
-    Si falta uno, crealo vos con `cp -n .env.example <archivo>` y pedile al humano solo los valores que
-    únicamente él tiene: cada variable, dónde se saca y en qué archivo va.
-  - **Locales** (`.env.development.local`, `.env.test.local`): solo valores de desarrollo (base local, cuentas
-    de prueba, tokens generados). Los creás y los mantenés vos; no se le pide al humano que los cree.
-    Nunca pongas ahí credenciales de producción (base real, tokens de administración).
-  - Variables nuevas: en `.env.example` (secretos) o en `.env.development.example` (locales).
+- No leas ni escribas `.env*`. Variables nuevas: documentalas en `.env.example`.
 - Escritura de docs, comentarios y commits: `docs/WRITING.md`.
 
 ## Estado
